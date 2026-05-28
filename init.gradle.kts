@@ -1,0 +1,39 @@
+// Source - https://stackoverflow.com/a/76601194
+// Posted by Benny Huo, modified by community. See post 'Timeline' for change history
+// Retrieved 2026-05-28, License - CC BY-SA 4.0
+
+fun RepositoryHandler.enableMirror() {
+    all {
+        if (this is MavenArtifactRepository) {
+            val originalUrl = this.url.toString().removeSuffix("/")
+            urlMappings[originalUrl]?.let {
+                logger.lifecycle("Repository[$url] is mirrored to $it")
+                this.setUrl(it)
+            }
+        }
+    }
+}
+
+val urlMappings = mapOf(
+    "https://repo.maven.apache.org/maven2" to "https://maven.myket.ir/",
+    "https://dl.google.com/dl/android/maven2" to "https://maven.myket.ir/",
+    "https://plugins.gradle.org/m2" to "https://maven.myket.ir/",
+    "https://maven.google.com" to "https://maven.myket.ir/",
+    "https://jitpack.io" to "https://maven.myket.ir/",
+    "https://maven.fabric.io/public" to "https://maven.myket.ir/",
+    "https://developer.huawei.com/repo" to "https://maven.myket.ir/",
+    "https://jcenter.bintray.com" to "https://maven.myket.ir/",
+    "https://mvnrepository.com/" to "https://maven.myket.ir/",
+)
+
+gradle.allprojects {
+    buildscript {
+        repositories.enableMirror()
+    }
+    repositories.enableMirror()
+}
+
+gradle.beforeSettings { 
+    pluginManagement.repositories.enableMirror()
+    dependencyResolutionManagement.repositories.enableMirror()
+}
