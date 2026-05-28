@@ -15,17 +15,17 @@ fun RepositoryHandler.enableMirror() {
 }
 
 val urlMappings = mapOf(
-     "https://repo.maven.apache.org/maven2" to "https://maven.myket.ir/",
-     "https://dl.google.com/dl/android/maven2" to "https://maven.myket.ir/",
-     "https://plugins.gradle.org/m2" to "https://maven.myket.ir/",
-     "https://maven.google.com" to "https://maven.myket.ir/",
-     "https://jitpack.io" to "https://maven.myket.ir/",
-     "https://maven.fabric.io/public" to "https://maven.myket.ir/",
-     "https://developer.huawei.com/repo" to "https://maven.myket.ir/",
-     "https://jcenter.bintray.com" to "https://maven.myket.ir/",
-     "https://mvnrepository.com" to "https://maven.myket.ir/",
-     "https://services.gradle.com" to "https://maven.myket.ir/",
-     "https://repo.gradle.org" to "https://maven.myket.ir/",
+     "https://repo.maven.apache.org/maven2" to "https://maven.devneeds.ir/",
+     "https://dl.google.com/dl/android/maven2" to "https://maven.devneeds.ir/",
+     "https://plugins.gradle.org/m2" to "https://maven.devneeds.ir/",
+     "https://maven.google.com" to "https://maven.devneeds.ir/",
+     "https://jitpack.io" to "https://maven.devneeds.ir/",
+     "https://maven.fabric.io/public" to "https://maven.devneeds.ir/",
+     "https://developer.huawei.com/repo" to "https://maven.devneeds.ir/",
+     "https://jcenter.bintray.com" to "https://maven.devneeds.ir/",
+     "https://mvnrepository.com" to "https://maven.devneeds.ir/",
+     "https://services.gradle.com" to "https://maven.devneeds.ir/",
+     "https://repo.gradle.org" to "https://maven.devneeds.ir/",
 )
 
 gradle.allprojects {
